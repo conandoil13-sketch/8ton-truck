@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8톤 트럭 챕터 드라이브</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game"></canvas>
+
+      <section id="hud" aria-label="game status">
+        <div class="hud-row top">
+          <div>
+            <span class="eyebrow">CHAPTER</span>
+            <strong id="chapter-name">1. 은지원</strong>
+          </div>
+          <div>
+            <span class="eyebrow">TOTAL COINS</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span class="eyebrow">SURVIVE</span>
+            <strong id="timer">0.0s</strong>
+          </div>
+        </div>
+
+        <div class="hud-row bottom">
+          <div id="face-card">
+            <img id="driver-face" src="./assets/faces/chapter1.png" alt="" />
+            <div id="face-fallback">은지원</div>
+          </div>
+          <div id="chapter-rule">브레이크 고장: 멈추지 않는 8톤 트럭</div>
+          <div id="speed-box">
+            <span class="eyebrow">SPEED</span>
+            <strong id="speed">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <nav id="touch-controls" aria-label="mobile driving controls">
+        <div class="touch-cluster">
+          <button class="touch-button" data-control="left" aria-label="왼쪽">←</button>
+          <button class="touch-button" data-control="right" aria-label="오른쪽">→</button>
+        </div>
+        <div class="touch-cluster">
+          <button class="touch-button accent" data-control="gas" aria-label="가속">▲</button>
+          <button class="touch-button" data-control="brake" aria-label="브레이크">▼</button>
+        </div>
+      </nav>
+
+      <section id="menu" class="overlay">
+        <div class="panel">
+          <h1>8톤 트럭 챕터 드라이브</h1>
+          <div id="chapter-tabs" class="chapter-tabs"></div>
+          <button id="start-button">시작</button>
+        </div>
+      </section>
+
+      <section id="game-over" class="overlay hidden">
+        <div class="panel compact">
+          <h2 id="result-title">충돌!</h2>
+          <div id="result-score-card">
+            <span id="result-score-label">이번 점수</span>
+            <strong id="result-score">0</strong>
+          </div>
+          <div id="result-stats">
+            <div>
+              <span class="eyebrow">TIME</span>
+              <strong id="result-time">0.0s</strong>
+            </div>
+            <div>
+              <span class="eyebrow">TOTAL</span>
+              <strong id="result-total">0</strong>
+            </div>
+          </div>
+          <p id="result-copy"></p>
+          <button id="retry-button">계속</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
